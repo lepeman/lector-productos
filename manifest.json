@@ -1,0 +1,21 @@
+{
+    "name": "Lector de Productos",
+    "short_name": "ScanProd",
+    "description": "App Web enfocada en la consulta de productos a partir del escaneo del código EAN13 respectivo así como de su código individual interno (SKU).",
+    "start_url": "./",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "portrait-primary",
+    "icons": [
+        {
+            "src": "./icons/scan_192dp.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "./icons/scan_512dp.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

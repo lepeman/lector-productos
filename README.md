@@ -32,6 +32,24 @@ lector-productos
     └── cloudAdapter.test.js
 ```
 
+### Modelo de Dominio (`js/models/Product.js`)
+
+La entidad `Product` encapsula la estructura, validación y normalización de los productos consultados desde la base de datos:
+
+| Propiedad | Tipo | Obligatorio | Valor por defecto | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `number \| string` | Sí | - | Identificador único del registro. |
+| `internalCode` | `string` | Sí | - | Código interno del producto. |
+| `descriptor` | `string` | Sí | - | Nombre o descripción comercial del producto. |
+| `barcode` | `string` | Sí | - | Códigos de barras (EAN13) asociado para lectura por escáner. |
+| `price` | `number` | Sí | `0` | Precio normal de venta (numérico, `>= 0`). |
+| `oaiPrice` | `number \| null` | No | `null` | Precio promocianal OAI vigente en el mes, si aplica |
+| `christmasOai` | `boolean` | Sí | `false` | Indica si el producto pertenece a la campaña OAI Navidad. |
+| `imageUrl` | `string` | No | `''` | URL de la imagen referencial del producto. |
+| `createdAt` | `string` | Sí | - | Marca de tiempo ISO original de cración en base de datos. |
+
+* **Fábrica de datos (`Product.fromSupabase(row)`):** Instancia y valida un objeto `Product` a partir de una fila cruda obtenida desde Supabase.
+
 ## Pruebas
 
 Para ejecutar las pruebas unitarias de la capa de conexión en terminal (requiere Node.js):

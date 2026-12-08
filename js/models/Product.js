@@ -70,9 +70,9 @@ export class Product {
         }
 
         this.id = id;
-        this.internalCode = internalCode;
-        this.descriptor = descriptor;
-        this.barcode = cleanDescriptor;
+        this.internalCode = cleanInternalCode;
+        this.descriptor = cleanDescriptor;
+        this.barcode = cleanBarcode;
         this.price = rawPrice;
         this.oaiPrice = parsedOaiPrice;
         this.christmasOai = Boolean(christmasOai);
@@ -92,12 +92,13 @@ export class Product {
 
         return new Product({
             id: row.id,
-            internalCOde: row.codigo_interno,
+            internalCode: row.internal_code,
             descriptor: row.descriptor,
-            barcode: row.barras,
-            price: row.precio,
-            oaiPrice: row.precio_oai,
-            christmasOai: row.image_url,
+            barcode: row.barcode,
+            price: row.price,
+            oaiPrice: row.oai_price,
+            christmasOai: row.christmas_oai,
+            imageUrl: row.image_url,
             createdAt: row.created_at,
         });
     }

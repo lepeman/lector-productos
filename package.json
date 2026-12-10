@@ -1,0 +1,25 @@
+{
+  "name": "lector-productos",
+  "version": "1.0.0",
+  "description": "Web App para consulta de productos dentro de una BB.DD. en supabase. Con  esta aplicación un dependiente dentro de un local puede consultar por  medio de su código interno la ficha de datos del preoducto en cuestión  sin tener que abrir un caja (POS) para consultar si el producto  corresponde o no al código consultado, ya que por medio de la cámnara  del dispositivo se podrá leer el código de barras y consultar sus  especificaciones cruzandolo con los registros existentes dentro de la  base de datos.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lepeman/lector-productos.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/lepeman/lector-productos/issues"
+  },
+  "homepage": "https://github.com/lepeman/lector-productos#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
+  }
+}

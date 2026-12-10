@@ -2,20 +2,20 @@
  * @fileoverview Adaptador de acceso a datos remotos (Supabase).
  * Encapsula la conexión y las consultas a la nube, aislando el SDK
  * externo del resto de la lógica de negocio y de la interfaz de usuario.
- * 
+ *
  * @module adapters/cloudAdapter
  */
 
-/** @constant {String} Llave pública (anon/publishable) protegida mediante políticas RLS */
+/** @constant {string} Llave pública (anon/publishable) protegida mediante políticas RLS */
 const SUPABASE_URL = 'https://juhnufjtbwhkkealcyrg.supabase.co';
 
-/** @constant {string} Llave pública (anon/publishable) protegida mediante políticas RLS*/
+/** @constant {string} Llave pública (anon/publishable) protegida mediante políticas RLS */
 const SUPABASE_KEY = 'sb_publishable_uBmyo1xAjXS8L2vOh_9Yaw_exxi8BCA';
 
 /**
  * Crea una instancia del adaptador remoto inyectando el cliente de Supabase.
  * Permite ejecutar pruebas unitarias en Node.js sin depender de importaciones CDN.
- * 
+ *
  * @param {Object} supabase - Cliente inicializado de Supabase.
  * @returns {{ fetchBatch: Function, fetchByCode: Function }}
  */

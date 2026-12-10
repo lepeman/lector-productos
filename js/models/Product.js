@@ -14,7 +14,7 @@ export class Product {
      * @param {string} data.descriptor
      * @param {string} data.barcode
      * @param {number} [data.price=0]
-     * @param {number|null} [data.oaiPrice=false]
+     * @param {number|null} [data.oaiPrice=null]
      * @param {boolean} [data.christmasOai=false]
      * @param {string} [data.imageUrl='']
      * @param {string} data.createdAt
@@ -50,7 +50,6 @@ export class Product {
         }
 
         const cleanCreatedAt = String(createdAt ?? '').trim();
-
         if (!cleanCreatedAt) {
             throw new Error('Product createdAt is required.');
         }

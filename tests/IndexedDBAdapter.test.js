@@ -94,7 +94,12 @@ function createMockIndexedDB({ failOnOpen = false, failOnTransaction = false } =
                                                         return;
                                                     }
                                                     for (const record of storeMeta.records.values()) {
-                                                        if (record[idxMeta.keyPath] === value) {
+                                                        const indexedValue = record[idxMeta.keyPath];
+                                                        const isMatch = idxMeta.options?.multiEntry && Array.isArray(indexedValue)
+                                                            ? indexedValue.includes(value)
+                                                            : indexedValue === value;
+
+                                                        if (isMatch) {
                                                             req.result = structuredClone(record);
                                                             break;
                                                         }
@@ -182,7 +187,7 @@ describe('IndexedDBAdapter', () => {
             id: 2,
             internalCode: '20020',
             descriptor: 'IBUPROFENO 400 MG X 20 COMP',
-            barcode: '7800022222222',
+            barcode: '7800022222222, 7800033333333',
             price: 2590,
             oaiPrice: null,
             christmasOai: true,
@@ -270,6 +275,14 @@ describe('IndexedDBAdapter', () => {
             assert.equal(found.id, 2);
             assert.equal(found.internalCode, '20020');
             assert.equal(found.christmasOai, true);
+        });
+
+        it('encuentra un producto usando cualquiera de sus códigos separados por coma', async () => {
+            const firstCodeMatch = await adapter.getByBarcode('7800022222222');
+            const secondCodeMatch = await adapter.getByBarcode('7800033333333');
+
+            assert.equal(firstCodeMatch?.id, 2);
+            assert.equal(secondCodeMatch?.id, 2);
         });
 
         it('limpia espacios en el código de barras antes de consultar', async () => {

@@ -8,6 +8,20 @@
 
 import { Product } from '../models/Product.js';
 
+/**
+ * Divide una cadena de códigos de barras separados por coma n un arreglo limpio
+ * para indexación multiEntry en IndexedDB.
+ *
+ * @param {string} barcodeString
+ * @returns {string[]}
+ */
+const parsedBarcodes = (barcodeString) => {
+    return String(barcodeString ?? '')
+	.split(',')
+	.map((code) => code.trim())
+	.filter(Boolean)
+}
+
 export class IndexedDBAdapter {
     /**
      * @param {Object} [options]
@@ -51,7 +65,7 @@ export class IndexedDBAdapter {
 
                 if (!db.objectStoreNames.contains(this.storeName)) {
                     const store = db.createObjectStore(this.storeName, { keyPath: 'id' });
-                    store.createIndex('barcode', 'barcode', { unique: false });
+                    store.createIndex('barcode', 'barcodes', { unique: false, multiEntry: true });
                     store.createIndex('internalCode', 'internalCode', { unique: false });
                 }
             };
@@ -99,6 +113,7 @@ export class IndexedDBAdapter {
                     internalCode: product.internalCode,
                     descriptor: product.descriptor,
                     barcode: product.barcode,
+		            barcodes: parsedBarcodes(product.barcode),
                     price: product.price,
                     oaiPrice: product.oaiPrice,
                     christmasOai: product.christmasOai,
@@ -114,7 +129,7 @@ export class IndexedDBAdapter {
     }
 
     /**
-     * Busca un producto por su código de barras usando el índice local.
+     * Busca un producto por su código de barras usando el índice multiEntry.
      * @param {string} barcode
      * @returns {Promise<Product|null>}
      */

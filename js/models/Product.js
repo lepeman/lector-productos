@@ -12,7 +12,7 @@ export class Product {
      * @param {number|string} data.id
      * @param {string} data.internalCode
      * @param {string} data.descriptor
-     * @param {string} data.barcode
+     * @param {string} [data.barcode='']
      * @param {number} [data.price=0]
      * @param {number|null} [data.oaiPrice=null]
      * @param {boolean} [data.christmasOai=false]
@@ -44,10 +44,7 @@ export class Product {
             throw new Error('Product descriptor is required');
         }
 
-        const cleanBarcode = String(barcode ?? '').trim();
-        if (!cleanBarcode) {
-            throw new Error('Product barcode is required.');
-        }
+        const cleanBarcode = barcode == null || barcode === undefined ? '' : String(barcode).trim();
 
         const cleanCreatedAt = String(createdAt ?? '').trim();
         if (!cleanCreatedAt) {

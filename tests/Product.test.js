@@ -98,9 +98,16 @@ describe('Product Entity', () => {
       assert.throws(() => new Product({ ...validData, descriptor: '' }), /descriptor is required/);
     });
 
-    it('lanza error si falta o es vacío barcode', () => {
-      assert.throws(() => new Product({ ...validData, barcode: null }), /barcode is required/);
-      assert.throws(() => new Product({ ...validData, barcode: '  ' }), /barcode is required/);
+    it('permite barcode vacío o nulo normalizándolo a cadena vacía', () => {
+      const productWithNull = new Product({
+       id: 10,
+       internalCode: '50050',
+       descriptor: 'PRODUCTO SIN EAN',
+       barcode: null,
+       createdAt: '2026-12-12T00:00:00.000Z',
+      });
+
+      assert.equal(productWithNull.barcode, '');
     });
 
     it('lanza error si falta o es vacío createdAt', () => {

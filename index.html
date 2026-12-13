@@ -1,38 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <title>Lector de Productos</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
+    <!-- Barra superior de estado -->
+    <header class="app-header">
+        <div class="header-title">
+            <h1>Lector de Precios</h1>
+            <span id="catalog-stats" class="badge badge-neutral">Cargando catálogo...</span>
+        </div>
+        <div class="header-actions">
+            <span id="network-status" class="status-dot status-online" title="Estado de conexión">Online</span>
+            <button id="btn-sync" type="button" class="btn-icon" aria-label="Sincronizar catálogo" title="Sincronizar catálogo">
+                ↻
+            </button>
+        </div>
+    </header>
 
-    <!--
-    ===================================================================
-        VISTA 1: Vista información de productos
-    ===================================================================
-    -->
-    <section id="one-view" class="card-view">
+    <!-- Banner de estado secundario (sync delta o modo offline) -->
+    <div id="status-banner" class="status-banner hidden" role="status"></div>
 
+    <!-- Overlay bloqueante solo para descarga inicial (0 productos locales) -->
+    <section id="initial-sync-overlay" class="sync-overlay hidden" aria-live="polite">
+        <div class="sync-box">
+            <h2>Descargando catálogo inicial</h2>
+            <p id="sync-message">Preparando descarga desde la nube...</p>
+            <div class="progress-track">
+                <div id="sync-progress-bar" class="progress-fill" style="width: 0%;"></div>
+            </div>
+            <span id="sync-percentage" class="sync-percent">0%</span>
+        </div>
     </section>
-    
-    <!--
-    ===================================================================
-        VISTA 2: Vista Scanner
-    ===================================================================
-    -->
-    <section id="two-view" class="card-view">
 
-    </section>
-    
-    <!--
-    ===================================================================
-         VISTA 3: Lista de productos
-    ===================================================================
-    -->
-    <section id="three-view" class="card-view">
+    <!-- Contenido principal -->
+    <main class="app-main">
+        <!-- Zona de lectura (HID / Manual / Cámara) -->
+        <section class="scanner-section">
+            <form id="search-form" class="search-form" autocomplete="off">
+                <input
+                    id="barcode-input"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="Escanea o ingresa código..."
+                    aria-label="Código de barras o código interno"
+                    autofocus
+                >
+                <button type="submit" class="btn-primary">Buscar</button>
+            </form>
 
-    </section>
-    
+            <button id="btn-toggle-camera" type="button" class="btn-secondary btn-full">
+                📷 Escanear con cámara
+            </button>
+
+            <div id="camera-container" class="camera-container hidden">
+                <video id="camera-video" playsinline muted></video>
+                <div class="camera-guide" aria-hidden="true"></div>
+                <button id="btn-close-camera" type="button" class="btn-danger btn-small">
+                    Cerrar cámara
+                </button>
+            </div>
+        </section>
+
+        <!-- Tarjeta de resultado encontrado -->
+        <section id="product-card" class="result-card hidden" aria-live="polite">
+            <div class="card-header">
+                <span id="product-internal-code" class="code-tag">Cód. Interno: ---</span>
+                <span id="product-source" class="source-tag">Local</span>
+            </div>
+
+            <h2 id="product-descriptor" class="product-title">---</h2>
+            <p id="product-barcode" class="product-barcode">EAN: ---</p>
+
+            <!-- Etiquetas de campaña activas -->
+            <div id="promo-badges" class="promo-badges"></div>
+
+            <!-- Bloque de precios -->
+            <div class="price-grid">
+                <div id="regular-price-box" class="price-box">
+                    <span class="price-label">Precio Normal</span>
+                    <span id="product-price" class="price-value">$ 0</span>
+                </div>
+
+                <div id="oai-price-box" class="price-box price-box-promo hidden">
+                    <span class="price-label">Oferta OAI</span>
+                    <span id="product-oai-price" class="price-value-promo">$ 0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mensaje de producto no encontrado -->
+        <section id="not-found-card" class="not-found-card hidden" aria-live="polite">
+            <p class="not-found-title">Producto no encontrado</p>
+            <p id="not-found-code" class="not-found-detail">Código: ---</p>
+        </section>
+    </main>
+
+    <script type="module" src="./js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,405 @@
+:root {
+    --bg-page: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-header: #0f172a;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-inverse: #f8fafc;
+    --accent-primary: #2563eb;
+    --accent-primary-hover: #1d4ed8;
+    --promo-bg: #fef2f2;
+    --promo-border: #ef4444;
+    --promo-text: #b91c1c;
+    --success-bg: #dcfce7;
+    --success-text: #166534;
+    --warning-bg: #fef9c3;
+    --warning-text: #854d0e;
+    --border-color: #cbd5e1;
+    --radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.4;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Header */
+.app-header {
+    background-color: var(--bg-header);
+    color: var(--text-inverse);
+    padding: 0.85rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.header-title h1 {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    margin-top: 0.2rem;
+}
+
+.badge-neutral {
+    background-color: #1e293b;
+    color: #cbd5e1;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.status-dot {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+}
+
+.status-online {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+}
+
+.status-offline {
+    background-color: var(--warning-bg);
+    color: var(--warning-text);
+}
+
+.btn-icon {
+    background: #1e293b;
+    color: var(--text-inverse);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    width: 38px;
+    height: 38px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.btn-icon:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Status Banner */
+.status-banner {
+    background-color: #dbeafe;
+    color: #1e40af;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.45rem 1rem;
+}
+
+/* Main */
+.app-main {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+}
+
+/* Scanner Section */
+.scanner-section {
+    background-color: var(--bg-card);
+    padding: 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.search-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 0.85rem;
+    font-size: 1.05rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+}
+
+.search-form input:focus {
+    border-color: var(--accent-primary);
+}
+
+button {
+    font-family: inherit;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--accent-primary);
+    color: #ffffff;
+    padding: 0 1.1rem;
+    height: 48px;
+    font-size: 1rem;
+}
+
+.btn-primary:active {
+    background-color: var(--accent-primary-hover);
+}
+
+.btn-secondary {
+    background-color: #e2e8f0;
+    color: var(--text-primary);
+    height: 46px;
+    font-size: 0.95rem;
+}
+
+.btn-danger {
+    background-color: #dc2626;
+    color: #ffffff;
+    padding: 0.5rem 0.9rem;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* Camera */
+.camera-container {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000000;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.camera-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-guide {
+    position: absolute;
+    width: 78%;
+    height: 36%;
+    border: 2px solid #22c55e;
+    border-radius: 8px;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+}
+
+.camera-container .btn-danger {
+    position: absolute;
+    bottom: 0.75rem;
+    z-index: 2;
+}
+
+/* Result Card */
+.result-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+}
+
+.code-tag {
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.source-tag {
+    background-color: #e2e8f0;
+    color: #334155;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.product-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.product-barcode {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    word-break: break-all;
+}
+
+.promo-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.promo-pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+}
+
+.price-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    margin-top: 0.35rem;
+}
+
+.price-box {
+    background-color: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.price-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.price-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.price-box.is-struck .price-value {
+    font-size: 1.15rem;
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+.price-box-promo {
+    background-color: var(--promo-bg);
+    border: 2px solid var(--promo-border);
+}
+
+.price-box-promo .price-label {
+    color: var(--promo-text);
+}
+
+.price-value-promo {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--promo-text);
+}
+
+/* Not Found */
+.not-found-card {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.not-found-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.not-found-detail {
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+/* Initial Sync Overlay */
+.sync-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    z-index: 50;
+}
+
+.sync-box {
+    background-color: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background-color: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--accent-primary);
+    transition: width 0.2s ease;
+}
+
+.sync-percent {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--accent-primary);
+}

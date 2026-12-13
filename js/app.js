@@ -302,6 +302,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const app = new AppController({ catalogService, syncService, localStore });
         await app.init();
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker
+                .register('./sw.js', { scope: './' })
+                .catch((err) => console.warn('No se pudo registrar el Service Worker:', err));
+        }
     } catch (error) {
         console.error('Error fatal al iniciar la aplicación:', error);
     }
